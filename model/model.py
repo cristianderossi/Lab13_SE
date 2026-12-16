@@ -51,3 +51,25 @@ class Model:
                  Se non si può percorrere alcun arco, ([gene_sorgente], 0).
         """
         # TODO
+
+
+        self._grafo_filtrato=nx.Graph()
+
+        for u,v,d in self.G.edges(data=True):
+
+            if d["correlazione"] > soglia:
+
+                    self._grafo_filtrato.add_edge(u, v, correlazione=d["correlazione"])
+
+
+        cammino_migliore=[]
+
+
+
+
+
+
+
+
+
+
