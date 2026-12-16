@@ -76,8 +76,34 @@ class Model:
 
     def _ricorsione(self,parziale,costo_parziale):
 
-        if self._costo_migliore is not None and self._costo_parziale>=costo_migliore:
-            return
+        if costo_parziale > self._costo_migliore:
+
+            self._costo_migliore = costo_parziale
+            self._cammino_migliore = list(parziale)
+
+        ultimo=parziale[-1]
+
+        for vicino in self._grafo_filtrato.neighbors(ultimo):
+            if vicino not in parziale:
+
+                peso=self._grafo_filtrato[ultimo][vicino]["correlazione"]
+                parziale.append(vicino)
+                self._ricorsione(parziale,costo_parziale+peso)
+                parziale.pop()
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
