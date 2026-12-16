@@ -65,7 +65,7 @@ class Model:
                     self._grafo_filtrato.add_edge(u, v, correlazione=d["correlazione"])
 
 
-        self._cammino_migliore=[]
+        self._cammino_migliore=[gene_sorgente]
         self._costo_migliore=0
 
         self._ricorsione([gene_sorgente],0)
