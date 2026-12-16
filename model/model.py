@@ -74,6 +74,21 @@ class Model:
 
 
 
+    def _ricorsione(self,parziale,costo_parziale):
+
+        if self._costo_migliore is not None and self._costo_parziale>=costo_migliore:
+            return
+
+
+
+
+
+
+
+
+
+
+
 
 
 
