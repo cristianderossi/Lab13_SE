@@ -58,20 +58,25 @@ class Model:
         self._grafo_filtrato.add_node(gene_sorgente)
 
 
-        for u,v,d in self.grafo.edges(data=True):
+        for u,v,d in self._grafo.edges(data=True):
 
             if d["correlazione"] > soglia:
 
                     self._grafo_filtrato.add_edge(u, v, correlazione=d["correlazione"])
 
 
-        cammino_migliore=[]
-        costo_migliore=None
+        self._cammino_migliore=[]
+        self._costo_migliore=None
 
-        for partenza in self._grafo_filtrato:
-            self._ricorsione([partenza],0)
+        self._ricorsione([gene_sorgente],0)
 
-        return cammino_migliore
+        return self._cammino_migliore, self._costo_migliore
+
+
+
+
+
+
 
 
 
