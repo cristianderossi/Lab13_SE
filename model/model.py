@@ -55,7 +55,10 @@ class Model:
 
         self._grafo_filtrato=nx.Graph()
 
-        for u,v,d in self.G.edges(data=True):
+        self._grafo_filtrato.add_node(gene_sorgente)
+
+
+        for u,v,d in self.grafo.edges(data=True):
 
             if d["correlazione"] > soglia:
 
@@ -63,6 +66,17 @@ class Model:
 
 
         cammino_migliore=[]
+        costo_migliore=None
+
+        for partenza in self._grafo_filtrato:
+            self._ricorsione([partenza],0)
+
+        return cammino_migliore
+
+
+
+
+
 
 
 
