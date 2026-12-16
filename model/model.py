@@ -66,7 +66,7 @@ class Model:
 
 
         self._cammino_migliore=[]
-        self._costo_migliore=None
+        self._costo_migliore=0
 
         self._ricorsione([gene_sorgente],0)
 
